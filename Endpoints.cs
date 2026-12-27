@@ -38,25 +38,31 @@ public static class Endpoints
             bytes = [.. bytes.Reverse()];
         }
 
-        if (remoteIp.AddressFamily == AddressFamily.InterNetwork)
+        switch (remoteIp.AddressFamily)
         {
-            if (Globals.BlockedIpv4.Contains(BitConverter.ToUInt32(bytes, 0)))
+            case AddressFamily.InterNetwork:
             {
-                context.Response.StatusCode = 403;
-                return;
+                if (Globals.BlockedIpv4.Contains(BitConverter.ToUInt32(bytes, 0)))
+                {
+                    context.Response.StatusCode = 403;
+                    return;
+                }
+
+                break;
             }
-        } else if (remoteIp.AddressFamily == AddressFamily.InterNetworkV6)
-        {
-            if (Globals.BlockedIpv6.Contains(BinaryPrimitives.ReadUInt128BigEndian(bytes)))
+            case AddressFamily.InterNetworkV6:
             {
-                context.Response.StatusCode = 403;
-                return;
+                if (Globals.BlockedIpv6.Contains(BinaryPrimitives.ReadUInt128BigEndian(bytes)))
+                {
+                    context.Response.StatusCode = 403;
+                    return;
+                }
+
+                break;
             }
-        }
-        else
-        {
-            context.Response.StatusCode = 400;
-            return;
+            default:
+                context.Response.StatusCode = 400;
+                return;
         }
 
         if (Globals.BannedDomains.Contains(ilmpDomain.ToLowerInvariant()))

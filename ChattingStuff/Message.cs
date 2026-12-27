@@ -1,9 +1,11 @@
+using Trichat.Helpers;
+using Trichat.Helpers.Trichat.ChattingStuff;
+
 namespace Trichat.ChattingStuff;
 
 public class Message(MessageRecord message)
 {
-    private readonly List<MessageRecord> _editHistory = [message];
-    public IReadOnlyList<MessageRecord> EditHistory => _editHistory.AsReadOnly();
+    public readonly ConcurrentList<MessageRecord> EditHistory = [message];
 
     public MessageRecord? GetMostRecent()
     {
@@ -34,7 +36,7 @@ public class Message(MessageRecord message)
             }
         }
         
-        _editHistory.Add(message);
+        EditHistory.Add(message);
         return ResponseCodes.Ok;
     }
 }

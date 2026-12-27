@@ -1,9 +1,8 @@
 using System.Xml.Serialization;
 
-namespace Trichat;
+namespace Trichat.Config;
 
 public record TrichatConfig
 {
-    [XmlElement("server-info")]
-    public required PublicServerInfo PublicServerInfo { get; set; }
+    [XmlElement("server-info")] public PublicServerInfo PublicServerInfo = new PublicServerInfo();
 }
