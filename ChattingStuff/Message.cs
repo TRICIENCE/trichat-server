@@ -1,11 +1,11 @@
 namespace Trichat.ChattingStuff;
 
-public class Message(MessageInstance message)
+public class Message(MessageRecord message)
 {
-    private readonly List<MessageInstance> _editHistory = [message];
-    public IReadOnlyList<MessageInstance> EditHistory => _editHistory.AsReadOnly();
+    private readonly List<MessageRecord> _editHistory = [message];
+    public IReadOnlyList<MessageRecord> EditHistory => _editHistory.AsReadOnly();
 
-    public MessageInstance? GetMostRecent()
+    public MessageRecord? GetMostRecent()
     {
         if (EditHistory.Count != 0)
         {
@@ -15,14 +15,14 @@ public class Message(MessageInstance message)
         return null;
     }
 
-    public ResponseCodes Edit(MessageInstance message)
+    public ResponseCodes Edit(MessageRecord message)
     {
         var timestamp = ((DateTimeOffset)message.Timestamp).ToUnixTimeSeconds();
 
         var historyTimestamps = new List<long> {};
         foreach (var messageInstance in EditHistory)
         {
-            historyTimestamps.Add(((DateTimeOffset)messageInstance.Timestamp).ToUnixTimeSeconds());
+            historyTimestamps.Add(messageInstance.TimestampAsLong());
         }
 
         foreach (var historicalTimestamp in historyTimestamps)

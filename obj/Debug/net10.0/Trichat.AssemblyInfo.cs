@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Trichat")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bdc053fed18cc505cf83e4cd19b99d2cf686a7d4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+130c76307551e4ac8b3594c4a326a29a16740dea")]
 [assembly: System.Reflection.AssemblyProductAttribute("Trichat")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Trichat")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
